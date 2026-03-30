@@ -1,0 +1,10 @@
+extend type Query {
+  getFollowers(userId: ID!, limit: Int, offset: Int): [User!]!
+  getFollowing(userId: ID!, limit: Int, offset: Int): [User!]!
+  isFollowing(userId: ID!): Boolean!
+}
+
+extend type Mutation {
+  followUser(userId: ID!): Boolean!
+  unfollowUser(userId: ID!): Boolean!
+}

@@ -1,0 +1,46 @@
+type CoinBalance {
+  balance: Int!
+  totalEarned: Int!
+  totalSpent: Int!
+}
+
+type UserStats {
+  followerCount: Int!
+  followingCount: Int!
+  totalStreams: Int!
+  totalGiftsReceived: Int!
+}
+
+type User {
+  id: ID!
+  phone: String
+  role: String!
+  name: String!
+  username: String
+  avatar: String
+  bio: String
+  level: Int!
+  isLive: Boolean!
+  coins: CoinBalance!
+  stats: UserStats!
+  createdAt: String!
+}
+
+type PresignedUrl {
+  url: String!
+  key: String!
+}
+
+extend type Query {
+  getMe: User!
+  getUser(userId: ID!): User!
+  searchUsers(query: String!, limit: Int): [User!]!
+  getTopStreamers(limit: Int): [User!]!
+  getCoinBalance: CoinBalance!
+}
+
+extend type Mutation {
+  updateProfile(name: String, username: String, bio: String): User!
+  updateAvatar(fileName: String!, fileType: String!): PresignedUrl!
+  addCoins(amount: Int!): CoinBalance!
+}

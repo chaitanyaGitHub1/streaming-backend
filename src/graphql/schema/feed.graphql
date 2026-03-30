@@ -1,0 +1,4 @@
+extend type Query {
+  getHomeFeed(limit: Int, offset: Int): [Stream!]!
+  getDiscoverFeed(category: String, limit: Int, offset: Int): [Stream!]!
+}

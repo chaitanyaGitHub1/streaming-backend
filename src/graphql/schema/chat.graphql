@@ -1,0 +1,23 @@
+type ChatMessage {
+  id: ID!
+  sender: User!
+  streamId: ID!
+  message: String
+  type: String!
+  giftName: String
+  giftEmoji: String
+  coinCost: Int
+  createdAt: String!
+}
+
+extend type Query {
+  getChatHistory(streamId: ID!, limit: Int): [ChatMessage!]!
+}
+
+extend type Mutation {
+  sendMessage(streamId: ID!, message: String!): ChatMessage!
+}
+
+extend type Subscription {
+  onMessage(streamId: ID!): ChatMessage!
+}

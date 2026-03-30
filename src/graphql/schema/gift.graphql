@@ -1,0 +1,29 @@
+type GiftItem {
+  id: ID!
+  name: String!
+  emoji: String!
+  coinCost: Int!
+  animationType: String!
+}
+
+type GiftEvent {
+  id: ID!
+  sender: User!
+  giftName: String!
+  giftEmoji: String!
+  coinCost: Int!
+  streamId: ID!
+  sentAt: String!
+}
+
+extend type Query {
+  getGiftCatalog: [GiftItem!]!
+}
+
+extend type Mutation {
+  sendGift(streamId: ID!, giftId: ID!): GiftEvent!
+}
+
+extend type Subscription {
+  onGiftReceived(streamId: ID!): GiftEvent!
+}

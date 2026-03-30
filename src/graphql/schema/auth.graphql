@@ -1,0 +1,10 @@
+type AuthPayload {
+  token: String!
+  userId: ID!
+  user: User!
+}
+
+extend type Mutation {
+  requestOtp(phone: String!): Boolean!
+  verifyOtp(phone: String!, otp: String!): AuthPayload!
+}

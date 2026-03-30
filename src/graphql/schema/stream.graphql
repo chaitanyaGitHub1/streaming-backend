@@ -1,0 +1,42 @@
+type Stream {
+  id: ID!
+  host: User!
+  title: String!
+  description: String
+  thumbnail: String
+  category: String!
+  status: String!
+  streamKey: String!
+  viewerCount: Int!
+  peakViewers: Int!
+  totalGiftsReceived: Int!
+  totalGiftCount: Int!
+  chatEnabled: Boolean!
+  startedAt: String!
+  endedAt: String
+  liveKitUrl: String
+  liveKitToken: String
+}
+
+extend type Query {
+  getStream(streamId: ID!): Stream!
+  getLiveStreams(category: String, limit: Int, offset: Int): [Stream!]!
+  getTrendingStreams(limit: Int): [Stream!]!
+  getMyStreams: [Stream!]!
+}
+
+extend type Mutation {
+  startStream(title: String!, description: String, category: String): Stream!
+  startDemoStream(title: String!, category: String): Stream!
+  joinDemoStream(streamId: ID!, viewerId: String): Stream!
+  leaveDemoStream(streamId: ID!): Boolean!
+  endDemoStream(streamId: ID!): Stream!
+  endStream(streamId: ID!): Stream!
+  updateStreamThumbnail(streamId: ID!, fileName: String!, fileType: String!): PresignedUrl!
+  joinStream(streamId: ID!): Stream!
+  leaveStream(streamId: ID!): Boolean!
+}
+
+extend type Subscription {
+  onViewerCountUpdated(streamId: ID!): Int!
+}
